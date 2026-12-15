@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F5F2EA" />
+<meta name="description" content="Syllabus+ by Learnovia Scholars Academy — subject-by-subject study guides, focus timer, and task planner built from your own course outlines." />
+<title>Syllabus+ | Learnovia Scholars Academy</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ HOME / DASHBOARD ============ -->
+  <main id="view-home" class="view active">
+    <header class="page-header">
+      <div>
+        <div class="brand-row">
+          <img src="assets/logo.png" alt="" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-name">Syllabus+</span>
+            <span class="brand-sub">by Learnovia Scholars Academy</span>
+          </span>
+        </div>
+        <button class="subject-chip" id="dash-subject-chip"></button>
+        <h1 id="dash-greeting">Hello</h1>
+      </div>
+      <div class="header-right">
+        <button id="install-btn" class="ghost-btn" style="display:none">Install App</button>
+        <button class="level-chip" id="dash-level-chip">
+          <span class="level-chip-top">Lv <span class="level-num">1</span></span>
+          <span class="level-bar-track"><span class="level-bar-fill"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="card" id="dash-week-card">
+      <div class="card-head"><h2>This Week</h2><button class="link-btn" id="dash-week-see-all">Full Review &rsaquo;</button></div>
+      <div class="week-mini-row">
+        <div><strong id="dash-week-hours">0</strong><span>hours</span></div>
+        <div><strong id="dash-week-sessions">0</strong><span>sessions</span></div>
+        <div><strong id="dash-week-tasks">0</strong><span>tasks</span></div>
+      </div>
+    </section>
+
+    <section class="card habits-preview-card" id="dash-habits-card">
+      <div class="card-head"><h2>Today's Habits</h2><button class="link-btn" id="dash-habits-see-all">See all &rsaquo;</button></div>
+      <div id="dash-habits-row" class="habits-preview-row"></div>
+    </section>
+
+    <div id="dash-empty" class="empty-state hidden">
+      <p class="empty-emoji">&#128218;</p>
+      <h2>Add your first subject</h2>
+      <p class="muted-line">Upload a course outline and we'll build a study guide, focus timer, and task board around it.</p>
+      <button class="primary-btn" id="dash-add-subject-empty">+ Add Subject</button>
+    </div>
+
+    <div id="dash-content">
+      <section class="stat-row">
+        <div class="stat-card">
+          <span class="stat-value"><span id="dash-streak">0</span></span>
+          <span class="stat-label">day streak</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value"><span id="dash-pomo-today">0</span></span>
+          <span class="stat-label">focus sessions today</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value"><span id="dash-do-now">0</span></span>
+          <span class="stat-label">tasks to do now</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Course Progress</h2>
+          <span><span id="dash-hours-done">0</span>/<span id="dash-hours-total">0</span> hrs</span>
+        </div>
+        <div class="progress-track"><div id="dash-course-bar" class="progress-fill"></div></div>
+        <p class="muted-line">Total focus sessions logged: <span id="dash-pomo-total">0</span> &#183; Open tasks: <span id="dash-tasks-open">0</span></p>
+      </section>
+
+      <section class="card next-up-card">
+        <div class="card-head"><h2>Next Up</h2></div>
+        <p id="dash-next-lesson" class="next-lesson-text">Loading&#8230;</p>
+        <button class="primary-btn" id="dash-go-study">Open Study Guide</button>
+      </section>
+
+      <section class="quick-actions">
+        <button class="quick-btn" id="dash-go-focus">
+          <span class="quick-icon">&#9201;&#65039;</span>
+          <span>Start Focus Timer</span>
+        </button>
+        <button class="quick-btn" id="dash-go-tasks">
+          <span class="quick-icon">&#128204;</span>
+          <span>Plan Tasks</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ STUDY GUIDE ============ -->
+  <main id="view-study" class="view">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Personal Study Guide</p>
+        <h1>Units &amp; Lessons</h1>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head"><h2>Overall Progress</h2><span id="study-overall-label">0 / 0 hours</span></div>
+      <div class="progress-track"><div id="study-overall-bar" class="progress-fill"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Flashcards</h2>
+        <span><span id="cards-due-count">0</span> due &#183; <span id="cards-total-count">0</span> total</span>
+      </div>
+      <div class="cards-actions">
+        <button class="primary-btn" id="cards-review-btn">Nothing Due</button>
+        <button class="ghost-btn" id="cards-manage-btn">Manage</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What kind of learner are you?</h2>
+      <p class="muted-line">Pick one to highlight the tips written for you &#8212; tap again to clear.</p>
+      <div class="learner-picker">
+        <button class="learner-btn" data-type="calc">&#129518; Calculation-focused</button>
+        <button class="learner-btn" data-type="concept">&#128161; Concept-focused</button>
+      </div>
+    </section>
+
+    <div id="units-container" class="units-container"></div>
+  </main>
+
+  <!-- ============ FOCUS TIMER ============ -->
+  <main id="view-focus" class="view">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow" id="pomo-subject-label">Pomodoro Focus</p>
+        <h1>Focus Timer</h1>
+      </div>
+    </header>
+
+    <section class="timer-card">
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 260 260" class="timer-ring">
+          <circle cx="130" cy="130" r="120" class="ring-track"></circle>
+          <circle id="pomo-ring-progress" cx="130" cy="130" r="120" class="ring-progress"></circle>
+        </svg>
+        <div class="timer-center">
+          <span id="pomo-phase" class="timer-phase">Focus</span>
+          <span id="pomo-time" class="timer-time">25:00</span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="pomo-start" class="primary-btn wide">Start</button>
+        <button id="pomo-pause" class="primary-btn wide" style="display:none">Pause</button>
+        <div class="timer-controls-row">
+          <button id="pomo-reset" class="ghost-btn">Reset</button>
+          <button id="pomo-skip" class="ghost-btn">Skip Phase</button>
+        </div>
+      </div>
+
+      <div class="cycle-dots" id="pomo-cycle-dots"></div>
+      <p class="muted-line">Sessions completed today: <span id="pomo-sessions-today">0</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Timer Settings</h2>
+      <div class="settings-grid">
+        <label>Focus (min)<input type="number" id="pomo-work-min" min="1" max="90" /></label>
+        <label>Short break (min)<input type="number" id="pomo-break-min" min="1" max="60" /></label>
+        <label>Long break (min)<input type="number" id="pomo-long-min" min="1" max="90" /></label>
+        <label>Sessions before long break<input type="number" id="pomo-cycles" min="1" max="12" /></label>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TASK MATRIX ============ -->
+  <main id="view-tasks" class="view">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Eisenhower Matrix</p>
+        <h1>Task Planner</h1>
+      </div>
+    </header>
+
+    <div class="matrix-grid">
+      <div class="quad-card tone-danger">
+        <div class="quad-head">
+          <div>
+            <h3>Do Now</h3>
+            <p>Urgent &amp; Important</p>
+          </div>
+          <span class="quad-count" id="quad-count-q1">0</span>
+        </div>
+        <div class="quad-list" id="quad-list-q1" data-quad="q1"></div>
+        <button class="quad-add" data-quad="q1">+ Add task</button>
+      </div>
+
+      <div class="quad-card tone-teal">
+        <div class="quad-head">
+          <div>
+            <h3>Plan &amp; Schedule</h3>
+            <p>Important, Not Urgent</p>
+          </div>
+          <span class="quad-count" id="quad-count-q2">0</span>
+        </div>
+        <div class="quad-list" id="quad-list-q2" data-quad="q2"></div>
+        <button class="quad-add" data-quad="q2">+ Add task</button>
+      </div>
+
+      <div class="quad-card tone-amber">
+        <div class="quad-head">
+          <div>
+            <h3>Quick Tasks</h3>
+            <p>Urgent, Not Important</p>
+          </div>
+          <span class="quad-count" id="quad-count-q3">0</span>
+        </div>
+        <div class="quad-list" id="quad-list-q3" data-quad="q3"></div>
+        <button class="quad-add" data-quad="q3">+ Add task</button>
+      </div>
+
+      <div class="quad-card tone-muted">
+        <div class="quad-head">
+          <div>
+            <h3>Later / Drop</h3>
+            <p>Not Urgent, Not Important</p>
+          </div>
+          <span class="quad-count" id="quad-count-q4">0</span>
+        </div>
+        <div class="quad-list" id="quad-list-q4" data-quad="q4"></div>
+        <button class="quad-add" data-quad="q4">+ Add task</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ HABIT HUB ============ -->
+  <main id="view-habits" class="view">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Build Your Routine</p>
+        <h1>Habits</h1>
+      </div>
+      <button id="habit-add-btn" class="ghost-btn">+ New</button>
+    </header>
+
+    <section class="stat-row">
+      <div class="stat-card">
+        <span class="stat-value"><span id="habits-summary-done">0</span>/<span id="habits-summary-total">0</span></span>
+        <span class="stat-label">done today</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">&#128293;<span id="habits-summary-best">0</span></span>
+        <span class="stat-label">best active streak</span>
+      </div>
+    </section>
+
+    <div id="habits-empty" class="empty-state hidden">
+      <p class="empty-emoji">&#10024;</p>
+      <h2>Start your first habit</h2>
+      <p class="muted-line">Small daily routines &#8212; study blocks, sleep, review sessions &#8212; tracked with a streak and a heatmap.</p>
+      <button class="primary-btn" id="habits-empty-add">+ New Habit</button>
+    </div>
+
+    <div id="habits-list" class="habits-list"></div>
+  </main>
+
+  <!-- ============ SETTINGS ============ -->
+  <main id="view-settings" class="view">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Personalize</p>
+        <h1>Settings</h1>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Profile</h2>
+      <p class="muted-line">Shown in your greeting on the Home tab. Stored only on this device.</p>
+      <label class="wiz-field" style="margin-top:10px">Your name
+        <input type="text" id="settings-profile-name" placeholder="e.g. Segun" maxlength="40" />
+      </label>
+      <button class="ghost-btn" id="settings-profile-save">Save name</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Your Subjects</h2><span><span id="settings-subject-count">0</span> total</span></div>
+      <div id="settings-subject-list" class="settings-subject-list"></div>
+      <button class="ghost-btn wide" id="settings-add-subject" style="margin-top:10px">+ Add Subject</button>
+    </section>
+
+    <section class="card">
+      <h2>Appearance</h2>
+      <p class="muted-line">Theme</p>
+      <div class="mode-picker">
+        <button class="mode-btn" data-mode="light">Light</button>
+        <button class="mode-btn" data-mode="dark">Dark</button>
+        <button class="mode-btn" data-mode="auto">Auto</button>
+      </div>
+      <p class="muted-line">Accent color</p>
+      <div id="accent-swatches" class="swatch-row"></div>
+    </section>
+
+    <section class="card">
+      <h2>Notifications</h2>
+      <button id="notif-btn" class="ghost-btn wide"></button>
+    </section>
+
+    <section class="card">
+      <h2>Overall</h2>
+      <ul class="stat-list">
+        <li><span>Current streak</span><strong id="settings-streak-text">0 days</strong></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Your Data</h2>
+      <p class="muted-line">Everything is stored only on this device. Export a backup before clearing your browser data.</p>
+      <div class="settings-actions">
+        <button id="export-btn" class="ghost-btn">Export backup (.json)</button>
+        <button id="reset-btn" class="danger-btn">Reset all data</button>
+      </div>
+    </section>
+
+    <section class="card about-card">
+      <img src="assets/logo.png" alt="" class="brand-logo lg" />
+      <div class="brand-name">Syllabus+</div>
+      <p class="muted-line">Part of Learnovia Scholars Academy's learning solutions.</p>
+    </section>
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-view="home"><span class="nav-icon">&#127968;</span><span>Home</span></button>
+    <button class="nav-btn" data-view="study"><span class="nav-icon">&#128216;</span><span>Study</span></button>
+    <button class="nav-btn" data-view="focus"><span class="nav-icon">&#9201;&#65039;</span><span>Focus</span></button>
+    <button class="nav-btn" data-view="tasks"><span class="nav-icon">&#128450;&#65039;</span><span>Tasks</span></button>
+    <button class="nav-btn" data-view="habits"><span class="nav-icon">&#128293;</span><span>Habits</span></button>
+    <button class="nav-btn" data-view="settings"><span class="nav-icon">&#9881;&#65039;</span><span>Settings</span></button>
+  </nav>
+</div>
+
+<!-- ============ SAGE: FLOATING BUTTON ============ -->
+<button id="sage-button" class="sage-button" aria-label="Ask Sage">
+  <span class="sage-button-icon">&#129417;</span>
+  <span id="sage-collapse-handle" class="sage-collapse-handle" aria-label="Collapse Sage">&#8211;</span>
+</button>
+
+<!-- ============ SAGE: CHAT OVERLAY ============ -->
+<div class="wizard-overlay sage-overlay" id="sage-overlay">
+  <div class="wizard-panel sage-panel">
+    <div class="sage-head">
+      <div class="sage-head-text">
+        <span class="sage-brand-line">&#129417; Sage</span>
+        <span id="sage-subject-label" class="sage-subject-label">&nbsp;</span>
+      </div>
+      <label class="sage-voice-toggle-wrap">
+        <input type="checkbox" id="sage-voice-toggle" />
+        <span>&#128266; Speak replies</span>
+      </label>
+      <button class="icon-btn" id="sage-close" aria-label="Close">&#10005;</button>
+    </div>
+
+    <div id="sage-messages" class="sage-messages"></div>
+    <div id="sage-typing" class="sage-typing hidden"><span></span><span></span><span></span></div>
+
+    <form id="sage-form" class="sage-form">
+      <button type="button" id="sage-mic-btn" class="sage-mic-btn" aria-label="Voice input">&#127908;</button>
+      <input type="text" id="sage-input" placeholder="Ask about this subject&#8230;" autocomplete="off" />
+      <button type="submit" class="sage-send-btn" aria-label="Send">&#10148;</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ ADD-TASK MODAL ============ -->
+<div class="modal-backdrop" id="task-modal-backdrop"></div>
+<div class="modal" id="task-modal">
+  <div class="modal-head">
+    <h3 id="task-modal-title">Add task</h3>
+    <button id="task-modal-close" class="icon-btn" aria-label="Close">&#10005;</button>
+  </div>
+  <form id="task-form">
+    <input type="text" id="task-input" placeholder="e.g. Finish Unit 3 practice problems" maxlength="120" required />
+    <button type="submit" class="primary-btn wide">Add Task</button>
+  </form>
+</div>
+
+<!-- ============ TASK ACTION SHEET ============ -->
+<div class="modal-backdrop" id="task-sheet-backdrop"></div>
+<div class="sheet" id="task-sheet">
+  <div class="sheet-handle"></div>
+  <h3 id="task-sheet-title">Task</h3>
+  <button class="sheet-btn" id="task-sheet-done">Toggle complete</button>
+  <div id="task-sheet-moves"></div>
+  <button class="sheet-btn danger" id="task-sheet-delete">Delete task</button>
+</div>
+
+<!-- ============ TIPS EDIT MODAL ============ -->
+<div class="modal-backdrop" id="tips-modal-backdrop"></div>
+<div class="modal" id="tips-modal">
+  <div class="modal-head">
+    <h3 id="tips-modal-title">Edit tips</h3>
+    <button id="tips-modal-close" class="icon-btn" aria-label="Close">&#10005;</button>
+  </div>
+  <p class="muted-line">One tip per line.</p>
+  <textarea id="tips-modal-textarea" class="tips-textarea" rows="6"></textarea>
+  <div class="tips-modal-actions">
+    <button class="ghost-btn" id="tips-modal-reset">Reset to default</button>
+    <button class="primary-btn" id="tips-modal-save">Save</button>
+  </div>
+</div>
+
+<!-- ============ ADD/EDIT HABIT MODAL ============ -->
+<div class="modal-backdrop" id="habit-modal-backdrop"></div>
+<div class="modal" id="habit-modal">
+  <div class="modal-head">
+    <h3 id="habit-modal-title">New Habit</h3>
+    <button id="habit-modal-close" class="icon-btn" aria-label="Close">&#10005;</button>
+  </div>
+  <label class="wiz-field">Habit name
+    <input type="text" id="habit-name-input" placeholder="e.g. Review flashcards" maxlength="40" />
+  </label>
+  <p class="muted-line">Icon</p>
+  <div id="habit-icon-grid" class="icon-grid"></div>
+  <p class="muted-line">Color</p>
+  <div id="habit-accent-grid" class="swatch-row"></div>
+  <label class="wiz-field" style="margin-top:14px">Link to a subject <span class="wiz-optional">(optional)</span>
+    <select id="habit-subject-select"></select>
+  </label>
+  <p class="muted-line" style="margin-top:-4px">Finishing a Focus session for that subject will auto-check this habit.</p>
+  <div class="tips-modal-actions" style="margin-top:14px">
+    <button class="danger-btn hidden" id="habit-modal-delete">Delete</button>
+    <button class="primary-btn" id="habit-modal-save">Save Habit</button>
+  </div>
+</div>
+
+<!-- ============ HABIT DETAIL SHEET ============ -->
+<div class="modal-backdrop" id="habit-detail-backdrop"></div>
+<div class="sheet habit-detail-sheet" id="habit-detail-sheet">
+  <div class="sheet-handle"></div>
+  <div class="habit-detail-head">
+    <h3 id="habit-detail-title">Habit</h3>
+    <div class="habit-detail-actions">
+      <button class="icon-btn" id="habit-detail-edit" aria-label="Edit">&#9998;&#65039;</button>
+      <button class="icon-btn" id="habit-detail-delete" aria-label="Delete">&#128465;&#65039;</button>
+    </div>
+  </div>
+  <div class="habit-detail-stats">
+    <div><strong id="habit-detail-streak">0</strong><span>current streak</span></div>
+    <div><strong id="habit-detail-longest">0</strong><span>longest streak</span></div>
+    <div><strong id="habit-detail-freezes">0/0</strong><span>freezes</span></div>
+  </div>
+  <div id="habit-detail-heatmap" class="habit-detail-heatmap"></div>
+</div>
+
+<!-- ============ ACHIEVEMENTS SHEET ============ -->
+<div class="modal-backdrop" id="achievements-backdrop"></div>
+<div class="sheet achievements-sheet" id="achievements-sheet">
+  <div class="sheet-handle"></div>
+  <div class="ach-head">
+    <div class="ach-level-badge">
+      <span class="ach-level-num" id="ach-level-num">1</span>
+      <span>LEVEL</span>
+    </div>
+    <div class="ach-xp-info">
+      <div class="progress-track"><div class="progress-fill" id="ach-xp-bar"></div></div>
+      <span class="muted-line" id="ach-xp-label">0 / 100 XP</span>
+    </div>
+  </div>
+  <p class="muted-line">Total XP earned: <strong id="ach-total-xp">0</strong></p>
+  <div class="card-head" style="margin-top:14px"><h2>Badges</h2><span id="ach-badge-count">0/0</span></div>
+  <div id="ach-badge-grid" class="badge-grid"></div>
+</div>
+
+<!-- ============ CELEBRATION MODAL ============ -->
+<div class="modal-backdrop" id="celebrate-backdrop"></div>
+<div class="modal celebrate-modal" id="celebrate-modal">
+  <div id="celebrate-confetti" class="confetti-wrap"></div>
+  <span class="celebrate-icon" id="celebrate-icon">\u2728</span>
+  <h3 id="celebrate-title">Level Up!</h3>
+  <p class="muted-line" id="celebrate-desc"></p>
+  <button class="primary-btn wide" id="celebrate-close">Nice!</button>
+</div>
+
+<!-- ============ SUBJECT SWITCHER SHEET ============ -->
+<div class="modal-backdrop" id="subject-switcher-backdrop"></div>
+<div class="sheet" id="subject-switcher">
+  <div class="sheet-handle"></div>
+  <h3>Your Subjects</h3>
+  <div id="subject-switcher-list" class="subject-switcher-list"></div>
+  <button class="sheet-btn accent" id="subject-switcher-add">+ Add New Subject</button>
+</div>
+
+<!-- ============ ADD-SUBJECT WIZARD ============ -->
+<div class="wizard-overlay" id="wizard-overlay">
+  <div class="wizard-panel">
+    <div class="wizard-head">
+      <button class="icon-btn" id="wiz-back" aria-label="Back">&#8249;</button>
+      <div class="wiz-dots">
+        <span class="wiz-dot"></span><span class="wiz-dot"></span><span class="wiz-dot"></span>
+      </div>
+      <button class="icon-btn" id="wiz-close" aria-label="Close">&#10005;</button>
+    </div>
+
+    <div class="wizard-body">
+      <!-- Step 1: Upload -->
+      <section class="wiz-step active" id="wiz-step-upload">
+        <h2>Add a New Subject</h2>
+        <p class="muted-line">Upload the course outline and we'll draft a personalized study guide from it &#8212; units, lessons, and suggested hours, ready for you to fine-tune.</p>
+        <div class="wiz-drop-zone" id="wiz-drop-zone">
+          <span class="wiz-drop-icon">&#128196;</span>
+          <p><strong>Tap to upload</strong> or drag a PDF here</p>
+          <p class="wiz-drop-hint">Your course outline, syllabus, or curriculum document</p>
+        </div>
+        <input type="file" id="wiz-file-input" accept="application/pdf" hidden />
+        <p id="wiz-upload-status" class="wiz-status"></p>
+        <a href="#" id="wiz-skip" class="wiz-skip-link">Skip &#8212; I'll build the units myself</a>
+      </section>
+
+      <!-- Step 2: Details -->
+      <section class="wiz-step" id="wiz-step-details">
+        <h2>Subject Details</h2>
+        <label class="wiz-field">Subject name
+          <input type="text" id="wiz-name" placeholder="e.g. Grade 12 Physics" maxlength="60" />
+        </label>
+        <label class="wiz-field">Course code <span class="wiz-optional">(optional)</span>
+          <input type="text" id="wiz-code" placeholder="e.g. SPH4U" maxlength="12" />
+        </label>
+        <p class="muted-line">Icon</p>
+        <div id="wiz-icon-grid" class="icon-grid"></div>
+        <p class="muted-line">Color</p>
+        <div id="wiz-accent-grid" class="swatch-row"></div>
+        <button class="primary-btn wide" id="wiz-details-next" style="margin-top:16px">Continue</button>
+      </section>
+
+      <!-- Step 3: Review -->
+      <section class="wiz-step" id="wiz-step-review">
+        <h2>Review Your Units</h2>
+        <p class="muted-line" id="wiz-review-hint">Edit titles, hours, and lesson focus &#8212; or add and remove units and lessons freely. You can always change these later.</p>
+        <div id="wiz-review-list" class="wiz-review-list"></div>
+        <button class="ghost-btn wide" id="wiz-add-unit">+ Add Unit</button>
+        <button class="primary-btn wide" id="wiz-create" style="margin-top:12px">Create Subject</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FLASHCARD REVIEW OVERLAY ============ -->
+<div class="wizard-overlay" id="review-overlay">
+  <div class="wizard-panel">
+    <div class="wizard-head">
+      <button class="icon-btn" id="review-close" aria-label="Close">&#10005;</button>
+      <span class="review-progress-label" id="review-progress">1 / 1</span>
+      <span style="width:28px"></span>
+    </div>
+    <div class="wizard-body review-body">
+      <div id="review-card-face" class="review-card-face">
+        <span class="review-lesson-tag hidden" id="review-lesson-tag"></span>
+        <div class="review-face-inner">
+          <p class="review-label">Question</p>
+          <p class="review-text" id="review-front"></p>
+        </div>
+        <div id="review-back-wrap" class="review-face-inner review-back hidden">
+          <p class="review-label">Answer</p>
+          <p class="review-text" id="review-back"></p>
+        </div>
+      </div>
+      <button class="primary-btn wide" id="review-show-btn">Show Answer</button>
+      <div id="review-rate-row" class="review-rate-row hidden">
+        <button class="rate-btn rate-again" id="review-again">Again</button>
+        <button class="rate-btn rate-good" id="review-good">Good</button>
+        <button class="rate-btn rate-easy" id="review-easy">Easy</button>
+      </div>
+      <div id="review-complete" class="review-complete hidden">
+        <span class="empty-emoji">&#127881;</span>
+        <h2>All caught up!</h2>
+        <p class="muted-line">You reviewed <strong id="review-complete-count">0</strong> card(s). Come back tomorrow for more.</p>
+        <button class="primary-btn wide" id="review-complete-close">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MANAGE CARDS SHEET ============ -->
+<div class="modal-backdrop" id="cards-manage-backdrop"></div>
+<div class="sheet cards-manage-sheet" id="cards-manage-sheet">
+  <div class="sheet-handle"></div>
+  <div class="ach-head" style="margin-bottom:10px">
+    <h3 style="flex:1">Your Flashcards</h3>
+    <button class="ghost-btn" id="cards-manage-add">+ Add</button>
+  </div>
+  <div id="cards-manage-empty" class="empty-state hidden">
+    <p class="empty-emoji">&#128214;</p>
+    <h2>No cards yet</h2>
+    <p class="muted-line">Add a flashcard for anything you want to remember from this subject.</p>
+  </div>
+  <div id="cards-manage-list" class="cards-manage-list"></div>
+</div>
+
+<!-- ============ ADD/EDIT CARD MODAL ============ -->
+<div class="modal-backdrop" id="card-modal-backdrop"></div>
+<div class="modal" id="card-modal">
+  <div class="modal-head">
+    <h3 id="card-modal-title">New Flashcard</h3>
+    <button id="card-modal-close" class="icon-btn" aria-label="Close">&#10005;</button>
+  </div>
+  <label class="wiz-field">Front (question)
+    <textarea id="card-front-input" class="tips-textarea" rows="2" style="margin:0"></textarea>
+  </label>
+  <label class="wiz-field" style="margin-top:12px">Back (answer)
+    <textarea id="card-back-input" class="tips-textarea" rows="2" style="margin:0"></textarea>
+  </label>
+  <label class="wiz-field" style="margin-top:12px">Link to a lesson <span class="wiz-optional">(optional)</span>
+    <select id="card-lesson-select"></select>
+  </label>
+  <div class="tips-modal-actions" style="margin-top:14px">
+    <button class="danger-btn hidden" id="card-modal-delete">Delete</button>
+    <button class="primary-btn" id="card-modal-save">Save Card</button>
+  </div>
+</div>
+
+<!-- ============ WEEKLY REVIEW SHEET ============ -->
+<div class="modal-backdrop" id="review-sheet-backdrop"></div>
+<div class="sheet review-sheet" id="review-sheet">
+  <div class="sheet-handle"></div>
+  <h3>This Week's Review</h3>
+  <div class="review-stat-grid">
+    <div><strong id="review-hours">0</strong><span>hours</span></div>
+    <div><strong id="review-sessions">0</strong><span>sessions</span></div>
+    <div><strong id="review-lessons">0</strong><span>lessons</span></div>
+    <div><strong id="review-tasks">0</strong><span>tasks</span></div>
+    <div><strong id="review-habits">0</strong><span>habit check-ins</span></div>
+    <div><strong id="review-xp">0</strong><span>XP earned</span></div>
+  </div>
+  <div class="review-delta-row">
+    <span id="review-hours-delta" class="delta-pill"></span>
+    <span id="review-sessions-delta" class="delta-pill"></span>
+  </div>
+  <p class="muted-line" style="margin-top:14px">Focus time by day</p>
+  <div id="review-chart" class="review-chart"></div>
+  <p class="muted-line" style="margin-top:16px">By subject</p>
+  <div id="review-subject-list" class="review-subject-list"></div>
+</div>
+
+<!-- ============ PROFILE ONBOARDING MODAL ============ -->
+<div class="modal-backdrop" id="onboard-backdrop"></div>
+<div class="modal" id="onboard-modal">
+  <div class="onboard-brand">
+    <img src="assets/logo.png" alt="" class="brand-logo lg" />
+    <span class="brand-text">
+      <span class="brand-name">Syllabus+</span>
+      <span class="brand-sub">by Learnovia Scholars Academy</span>
+    </span>
+  </div>
+  <h3 style="margin-top:10px">What should we call you?</h3>
+  <p class="muted-line" style="margin-bottom:14px">This just personalizes your greeting &#8212; it stays on this device.</p>
+  <input type="text" id="onboard-name" placeholder="Your first name" maxlength="40" />
+  <button class="primary-btn wide" id="onboard-save" style="margin-top:12px">Get Started</button>
+  <a href="#" id="onboard-skip" class="wiz-skip-link" style="margin-top:10px">Skip for now</a>
+</div>
+
+<script src="js/vendor/pdf.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/gamification.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/study.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/pomodoro.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/parse-outline.js"></script>
+<script src="js/subject-wizard.js"></script>
+<script src="js/subject-switcher.js"></script>
+<script src="js/weekly-review.js"></script>
+<script src="js/sage.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
